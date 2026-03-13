@@ -22,31 +22,29 @@ class Bizland_Nav_Walker extends Walker_Nav_Menu {
     }
 
     public function start_el(&$output, $item, $depth = 0, $args = null, $id = 0) {
-        $indent = ($depth) ? str_repeat("\t", $depth) : '';
+        $indent = $depth ? str_repeat("\t", $depth) : '';
 
-        $classes = empty($item->classes) ? array() : (array) $item->classes;
-        $classes[] = 'menu-item-' . $item->ID;
+        $item_classes = empty($item->classes) ? array() : (array) $item->classes;
+        $has_children = in_array('menu-item-has-children', $item_classes, true);
 
-        $has_children = in_array('menu-item-has-children', $classes, true);
-
+        $classes = array();
         if ($has_children) {
             $classes[] = 'dropdown';
         }
 
-        if (in_array('current-menu-item', $classes, true) || in_array('current-menu-ancestor', $classes, true)) {
+        if (in_array('current-menu-item', $item_classes, true) || in_array('current-menu-ancestor', $item_classes, true)) {
             $classes[] = 'active';
         }
 
-        $class_names = implode(' ', array_filter($classes));
-        $class_names = $class_names ? ' class="' . esc_attr($class_names) . '"' : '';
-
+        $class_names = !empty($classes) ? ' class="' . esc_attr(implode(' ', $classes)) . '"' : '';
         $output .= $indent . '<li' . $class_names . '>';
 
-        $atts = array();
-        $atts['title'] = !empty($item->attr_title) ? $item->attr_title : '';
-        $atts['target'] = !empty($item->target) ? $item->target : '';
-        $atts['rel'] = !empty($item->xfn) ? $item->xfn : '';
-        $atts['href'] = !empty($item->url) ? $item->url : '';
+        $atts = array(
+            'title'  => !empty($item->attr_title) ? $item->attr_title : '',
+            'target' => !empty($item->target) ? $item->target : '',
+            'rel'    => !empty($item->xfn) ? $item->xfn : '',
+            'href'   => !empty($item->url) ? $item->url : '',
+        );
 
         $attributes = '';
         foreach ($atts as $attr => $value) {
@@ -56,16 +54,14 @@ class Bizland_Nav_Walker extends Walker_Nav_Menu {
             }
         }
 
-        $title = apply_filters('the_title', $item->title, $item->ID);
+        $title = esc_html(apply_filters('the_title', $item->title, $item->ID));
 
         $item_output = '<a' . $attributes . '>';
-
         if ($has_children) {
             $item_output .= '<span>' . $title . '</span> <i class="bi bi-chevron-down toggle-dropdown"></i>';
         } else {
             $item_output .= $title;
         }
-
         $item_output .= '</a>';
 
         $output .= $item_output;
@@ -77,5 +73,12 @@ class Bizland_Nav_Walker extends Walker_Nav_Menu {
 }
 
 function bizland_nav_fallback() {
-    echo '<ul><li><a href="#hero">Home</a></li></ul>';
+    echo '<ul>';
+    echo '<li><a href="#hero">Home</a></li>';
+    echo '<li><a href="#about">About</a></li>';
+    echo '<li><a href="#services">Services</a></li>';
+    echo '<li><a href="#portfolio">Portfolio</a></li>';
+    echo '<li><a href="#team">Team</a></li>';
+    echo '<li><a href="#contact">Contact</a></li>';
+    echo '</ul>';
 }
