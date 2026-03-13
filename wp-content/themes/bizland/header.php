@@ -68,13 +68,13 @@
 
 <?php
 wp_nav_menu(array(
-'theme_location' => 'main_menu',
-'container' => false,
-'menu_class' => '',
-'items_wrap' => '<ul>%3$s</ul>',
-'depth' => 2,
-'walker' => new Bizland_Nav_Walker(),
-'fallback_cb' => 'bizland_nav_fallback'
+  'theme_location' => 'main_menu',
+  'container'      => false,
+  'menu_class'     => '',
+  'items_wrap'     => '<ul>%3$s</ul>',
+  'depth'          => 2,
+  'walker'         => new Bizland_Nav_Walker(),
+  'fallback_cb'    => 'bizland_nav_fallback',
 ));
 ?>
 
